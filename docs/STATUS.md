@@ -113,6 +113,21 @@ Conclusions:
 Confirmed by hand, 2026-12-02: hover highlighting works, the marquee clears on
 release, and the profile loaded (the previous document was restored). Clean pass.
 
+### Packaging requirements (decided 2026-12-02 — do not lose these)
+
+1. **Bake the install path in as a named constant**, e.g.
+   `plasticityPath = "C:\\Plasticity"`, with a comment explaining that
+   `C:\Program Files` breaks Proton's launcher (`err:steam:run_process Failed to
+   execute L"\"C:\\Program\""` — the path is split at the space). Without that
+   comment a future contributor will "fix" it to the conventional location.
+2. **README, first screen:** "Do not install into `C:\Program Files`. The
+   launcher's process spawning does not quote the path."
+3. **Do not ship the `Z:` layout.** The canonical install lives inside the Steam
+   prefix at a space-free path.
+4. Mechanism, stated honestly: the in-prefix `C:\…` form fails with a space,
+   the out-of-prefix `Z:\…` form did not — the trigger is the path form, and
+   the internal step has not been proven. Remove the space regardless.
+
 ## How to rebuild and run
 
 ```bash
