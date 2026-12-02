@@ -85,6 +85,34 @@ exporting a NixOS/home-manager module, with the MSI step documented, and an
 honest note about the current working layout (the app runs from the November
 manual prefix through `Z:` — see the diagnosis file).
 
+## Steam layout test — PASSED (2026-12-02)
+
+Question: is the Z: layout load-bearing (the exe living in the November manual
+prefix, reached through the host-root drive), or is it an accident?
+
+Results, same shortcut, same runner, same launch options throughout:
+
+| target | result |
+|---|---|
+| `Z:\home\magoose\.wine11-plasticity\...\app-26.2.9\Plasticity.exe` (old layout) | working instance |
+| `…/pfx/drive_c/Program Files/Plasticity/app-26.2.9/Plasticity.exe` (inside the prefix, with a space) | **exits in ~5 s**, no window. Proton log: `err:steam:run_process Failed to execute L"\"C:\\Program\""` — the path was split at the space before the exe ran |
+| `…/pfx/drive_c/Plasticity/app-26.2.9/Plasticity.exe` (inside the prefix, no spaces) | **works**: `CrGpuMain` present, window mapped, native Wayland (`xwayland=false`), document loaded |
+
+Conclusions:
+
+- The exe's location is **not** load-bearing; the Z: layout was an accident and is
+  retired. A copy inside the Steam prefix renders identically.
+- What *is* load-bearing is the **space in the path**. A path inside the prefix
+  becomes `C:\…` and goes through Proton's `steam.exe` shim, which mis-quotes it
+  and dies before the app starts. A path outside the prefix stays `Z:\…` and is
+  launched differently, which is why the old layout survived a space in
+  `Program Files`.
+- **Canonical recipe:** install into the Steam prefix at a **space-free** path.
+  Do not use `C:\Program Files` under Proton.
+
+Still to confirm by hand: hover highlighting and marquee behaviour on the new
+layout.
+
 ## How to rebuild and run
 
 ```bash
