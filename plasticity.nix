@@ -31,11 +31,11 @@ in
   mkWindowsApp rec {
     inherit wine pname;
 
-    version = "24.2.2";
+    version = "26.2.9";
 
     src = builtins.fetchurl {
       url = "https://github.com/nkallen/plasticity/releases/download/v${version}/Plasticity.msi";
-      sha256 = "sha256:1llqb3w8dwd0kdf96d5vkz7zgz05hdyjhp7i84s4pzm8zfnvhssq";
+      sha256 = "sha256-DxVs51JO/eDOoCHn1BrKguDw4wu1RD+sK4tveSNtAAw="; # 26.2.9
     };
 
     dontUnpack = true;
