@@ -4,6 +4,12 @@
 
 [Plasticity](https://www.plasticity.xyz/) is an up-and-coming CAD modeling software. This repo is a Nix flake that automates the process of getting the Windows version working on NixOS.
 
+> **Status of this fork.** Upstream pins Plasticity 24.2.2 and works. 26.2.9 does
+> not work through this flake's stack — the failure and what it rules out are in
+> [`docs/26.2.9-failure.md`](docs/26.2.9-failure.md), and the ongoing attempt is
+> the `wip/26.2.9` branch. A working 26.2.9 setup exists via Steam and a Proton
+> runner, described in [`docs/steam.md`](docs/steam.md).
+
 > Why not use the Linux version?
 
 In a word, [xNURBS](https://www.plasticity.xyz/#features). If you're looking for a Linux version for Nix, I've been maintaining a standalone [flake for a while](https://github.com/alexandriaptt/plasticity-flake), and there is now also [nixpkgs support](https://search.nixos.org/packages?query=plasticity).
