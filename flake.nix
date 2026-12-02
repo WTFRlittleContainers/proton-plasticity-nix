@@ -24,11 +24,12 @@
       #   hash = "sha256-DtPsUzrvebLzEhVZMc97EIAAmsDFtMK8/rZ4rJSOCBA=";
       # };
 
-      wine = self.inputs.nix-gaming.packages.x86_64-linux.wine-ge.override {
-        # monos = [
-        #   mono
-        # ];
-      };
+      # Rung 2: the runner is the suspect. nix-gaming's wine-ge is
+      # wine-staging 8.0 (2023), years older than this Electron 42 app; the
+      # Steam route runs the same MSI on Proton 11 and paints. Substitute a
+      # modern prebuilt Proton wine, wrapped to look like a normal wine package
+      # (see wine-proton.nix). Keep the old line below for the failed/ branch.
+      wine = pkgs.callPackage ./wine-proton.nix { };
       baseProtonPlasticity = pkgs.callPackage ./plasticity.nix {
         inherit self;
         inherit (erosanix.lib.x86_64-linux) mkWindowsApp makeDesktopIcon copyDesktopIcons;

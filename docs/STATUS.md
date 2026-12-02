@@ -44,30 +44,41 @@ their original SHAs).
 |---|---|
 | default (`enableVulkan = false` → wine-opengl, wined3d) | installs, `App ready`, loads `app_window/index.html`, **no window**, `CrGpuMain` absent |
 | `enableVulkan = true` (DXVK 2.4 actually installed) | **same**: no window, no `CrGpuMain`, and **no stack overflow** |
-| `mkWindowsApp` DXVK setup | **broken**: `setup_dxvk.sh` aborts on `COLUMNS: unbound variable` under `set -eu`, silently leaving wined3d in place |
+| `mkWindowsApp` DXVK setup | **broken**: `setup_dxvk.sh` aborts on `COLUMNS: unbound variable` under `set -eu`, silently leaving wined3d in place; it also needs `wineboot`, which the Proton tarball does not ship |
 | runner | `wine-ge-full-Proton8-26` = wine-staging **8.0** (≈2023), vs Electron 42 / Chromium 148 |
+| **rung 2: Proton 11 + DXVK, X11** | **no window.** `CrGpuMain` never exists; UI thread overflows its stack after 4628 `uisettings2_get_TextScaleFactor` stubs; then `GLX X_GLXMakeCurrent` → `BadAlloc`. Unchanged by `--force-device-scale-factor=1` or `--disable-gpu-compositing` |
+| **rung 2: Proton 11, `Graphics=wayland`** | winewayland.drv loads, its explorer cannot start → `nodrv_CreateWindow` → Chromium `hwnd_util.cc:65 FATAL 1400` |
 
 The November record's `Creating resource descriptor heap` stack exhaustion came
 from **newer runners** (nixpkgs wine 10/11, GE-Proton 10-10) and does not
 reproduce on this branch's runner.
 
-## Next step: rung 2 — change the runner
+## Rung 2 is done: the runner is not the reason
 
-The runner is the only variable that has ever changed the outcome. Use a modern
-**prebuilt** wine so the test costs a download, not a compile:
+See [`rung-2-proton11.md`](rung-2-proton11.md). The flake now runs the same
+Proton 11 build that renders under Steam, and it still never maps a window. The
+crash signature changed (wine 11 overflows the UI thread's stack in
+`uisettings2_get_TextScaleFactor`; wine-staging 8.0 did not), but the no-paint did
+not.
 
-- candidate: the Wine 11 build pinned in `modules/system/gaming/default.nix` of
-  the dotfiles (Proton-Wineland tarball, prebuilt, known to render under Steam);
-- fallback: a recent GE-Proton release tarball.
+Two build bugs were found and fixed on the way, both silent: `setup_dxvk.sh`
+needs `wineboot` (absent from the Proton tarball, so DXVK never installed), and
+the dlopen'd display drivers need their libs via RPATH (otherwise
+`nodrv_CreateWindow`). `regedit` is also absent, so the MSI-phase registry tweaks
+do nothing.
 
-Then re-test **both** renderer paths (`enableVulkan` false and true). Expected
-outcomes and what each means:
+**Decision required before more code:**
 
-- stack overflow returns → rung 1 (stack limit / `ulimit -s`) finally has a
-  target;
-- window paints → the flake route is alive, proceed to packaging;
-- neither → the no-paint path is the only target, and the honest conclusion is
-  that this approach is a dead end for 26.2.9; `working/steam` is the answer.
+- **(a) stop** — 26.2.9 under `mkWindowsApp` is a dead end; ship the Steam route
+  (`working/steam`) and close the flake attempt at 24.2.2;
+- **(b) continue** — the only remaining lever is the execution context: Proton's
+  `proton` script, pressure-vessel and the Steam Runtime, i.e. rebuilding Steam's
+  launcher. That is a much bigger job and it defeats the point of a Steam-free
+  flake.
+
+Rung 1 (stack limit) and rung 4 (descriptor-heap flags) are no longer on the
+path: the GPU process never starts, so there is no heap to allocate, and a bigger
+stack only lets the recursion run longer.
 
 ## How to rebuild and run
 
@@ -115,5 +126,7 @@ they hold no configuration.
 - **Findings are split on purpose:** this repo documents the flake attempts;
   the dotfiles README documents the working Steam configuration. If you learn
   something that belongs in both, write it here first, then port it.
-- The Bottles branch already answered "is it the assembly or the runner?" — it
-  is the runner. Do not re-run Bottles to find that out.
+- Bottles proved the failure follows the *runner packaging*, not the assembly.
+  Rung 2 then showed that even the working runner (Proton 11) fails inside
+  `mkWindowsApp`, so "it is the runner" is not the whole answer and must not be
+  restated as one. Do not re-run Bottles.

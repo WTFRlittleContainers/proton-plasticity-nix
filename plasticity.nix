@@ -81,11 +81,16 @@ in
       '';
     winAppPreRun = ''
       mkdir -p $WINEPREFIX/${stateDir}
+      # Wayland is not usable here yet: winewayland.drv loads, but its explorer
+      # cannot start, so no window exists for the app to attach to. Keep X11.
     '';
 
     winAppRun = ''
       mkdir -p $WINEPREFIX/${stateDir}
-      wine "$WINEPREFIX/drive_c/Program Files/Plasticity/Plasticity.exe" "$ARGS"
+      # Rung 2: match the known-good Steam launch line. Without a fixed scale
+      # factor Chromium polls UISettings2::TextScaleFactor, which is a stub
+      # here, and the UI thread recurses until its stack overflows.
+      wine "$WINEPREFIX/drive_c/Program Files/Plasticity/Plasticity.exe" --force-device-scale-factor=1 --disable-gpu-compositing "$ARGS"
     '';
 
     winAppPostRun = "";
