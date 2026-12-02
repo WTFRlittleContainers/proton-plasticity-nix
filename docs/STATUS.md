@@ -128,6 +128,23 @@ release, and the profile loaded (the previous document was restored). Clean pass
    the out-of-prefix `Z:\…` form did not — the trigger is the path form, and
    the internal step has not been proven. Remove the space regardless.
 
+### Deliverable status (2026-12-02)
+
+Published: `github.com/WTFRlittleContainers/plasticity-steam-nix` (`main`,
+GPL-3.0), local clone at `~/git/WTFRlittleContainers_git/plasticity-steam-nix`.
+
+- `module.nix` — enables Steam and 32-bit graphics, registers the pinned
+  Proton-Wineland runner, installs `plasticity-steam-setup` (the printed guide).
+- `installPath` option, default `C:\Plasticity`, carrying the space warning in
+  its description.
+- `README.md` leads with "Do not install into `C:\Program Files`".
+- Verified: `nix flake check --no-build` passes from a cold clone; the runner
+  builds with both `out` and `steamcompattool`, the latter holding
+  `compatibilitytool.vdf` and an executable `proton`.
+- **Not yet done:** an end-to-end install on a fresh system (MSI wizard from
+  scratch with this module). The runtime behaviour is evidenced by the working
+  Steam instance, not by that fresh install.
+
 ## How to rebuild and run
 
 ```bash
