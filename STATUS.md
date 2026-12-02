@@ -17,9 +17,12 @@ Other branches, if you need them:
 | `use/steam` | clean standalone branch for later packaging |
 | `master` | upstream history |
 
-Nothing in this fork has been pushed. A repo-local pre-push hook refuses to
-publish commits authored with the personal address; rewrite them to the
-WTFR noreply before publishing.
+Published to `github.com/WTFRlittleContainers/proton-plasticity-nix`. History was
+rewritten before publishing: every commit this fork added is authored and
+committed as the WTFR noreply identity, upstream commits keep their original
+SHAs and authorship, and local usernames were scrubbed from the evidence logs.
+The repo-local pre-push hook still refuses anything authored with the personal
+address.
 
 Inherited work is `crabdancing/windows-plasticity-nix`, GPLv3. The 26.2.9
 experiments and the Steam route are this fork's additions.

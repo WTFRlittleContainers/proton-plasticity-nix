@@ -5,8 +5,11 @@ agent) picking this work up cold. Read it before touching anything.
 
 ## Where the work lives
 
-Repo: `~/git/WTFRlittleContainers_git/proton-plasticity-nix` (local clone of the
-fork). **Nothing has been pushed.** All branches are local.
+Repo: `~/git/WTFRlittleContainers_git/proton-plasticity-nix`, published to
+`github.com/WTFRlittleContainers/proton-plasticity-nix`. All six branches are on
+the remote. Commit identities were rewritten to the WTFR noreply before the
+first push; upstream history and authorship are untouched (their commits keep
+their original SHAs).
 
 | branch | purpose |
 |---|---|
