@@ -110,8 +110,8 @@ Conclusions:
 - **Canonical recipe:** install into the Steam prefix at a **space-free** path.
   Do not use `C:\Program Files` under Proton.
 
-Still to confirm by hand: hover highlighting and marquee behaviour on the new
-layout.
+Confirmed by hand, 2026-12-02: hover highlighting works, the marquee clears on
+release, and the profile loaded (the previous document was restored). Clean pass.
 
 ## How to rebuild and run
 
