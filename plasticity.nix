@@ -31,6 +31,12 @@ in
   mkWindowsApp rec {
     inherit wine pname;
 
+    # Rung 0: the default (enableVulkan = false) selects wine-opengl, which
+    # reaches "App ready" and never paints. Testing the DXVK path instead,
+    # because that is the configuration that produced the recorded stack
+    # exhaustion at "Creating resource descriptor heap".
+    enableVulkan = true;
+
     version = "26.2.9";
 
     src = builtins.fetchurl {
