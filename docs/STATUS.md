@@ -67,18 +67,23 @@ the dlopen'd display drivers need their libs via RPATH (otherwise
 `nodrv_CreateWindow`). `regedit` is also absent, so the MSI-phase registry tweaks
 do nothing.
 
-**Decision required before more code:**
+**Closed for 26.2.9.** Three diagnostics were agreed and run — Chromium sandbox
+flags, a prefix-hive swap, and a `/proc` capture of the working Steam instance —
+and all three are negative. See [`diagnosis-A-B-C.md`](diagnosis-A-B-C.md).
 
-- **(a) stop** — 26.2.9 under `mkWindowsApp` is a dead end; ship the Steam route
-  (`working/steam`) and close the flake attempt at 24.2.2;
-- **(b) continue** — the only remaining lever is the execution context: Proton's
-  `proton` script, pressure-vessel and the Steam Runtime, i.e. rebuilding Steam's
-  launcher. That is a much bigger job and it defeats the point of a Steam-free
-  flake.
+The delta is the launch context itself (Proton's `proton` script,
+pressure-vessel, the Steam Runtime), not the runner, renderer, flags, prefix
+state, an exportable env var, or the driver stack. Reopening the flake route
+would mean reimplementing Steam's launcher, which defeats its purpose.
 
-Rung 1 (stack limit) and rung 4 (descriptor-heap flags) are no longer on the
-path: the GPU process never starts, so there is no heap to allocate, and a bigger
-stack only lets the recursion run longer.
+Rung 1 (stack limit) and rung 4 (descriptor-heap flags) are off the path: the GPU
+process never starts, so there is no heap to allocate, and a bigger stack only
+lets the recursion run longer.
+
+**Next work is the Steam deliverable**, not more diagnosis: a standalone flake
+exporting a NixOS/home-manager module, with the MSI step documented, and an
+honest note about the current working layout (the app runs from the November
+manual prefix through `Z:` — see the diagnosis file).
 
 ## How to rebuild and run
 

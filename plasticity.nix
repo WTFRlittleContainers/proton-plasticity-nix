@@ -90,7 +90,7 @@ in
       # Rung 2: match the known-good Steam launch line. Without a fixed scale
       # factor Chromium polls UISettings2::TextScaleFactor, which is a stub
       # here, and the UI thread recurses until its stack overflows.
-      wine "$WINEPREFIX/drive_c/Program Files/Plasticity/Plasticity.exe" --force-device-scale-factor=1 --disable-gpu-compositing "$ARGS"
+      wine "$WINEPREFIX/drive_c/Program Files/Plasticity/Plasticity.exe" --force-device-scale-factor=1 "$ARGS"
     '';
 
     winAppPostRun = "";
