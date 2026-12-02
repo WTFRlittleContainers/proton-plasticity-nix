@@ -1,8 +1,10 @@
 # Fork status
 
 This fork of [crabdancing/windows-plasticity-nix](https://github.com/crabdancing/windows-plasticity-nix)
-is currently a **local research archive**, not a published alternative. Nothing
-here has been pushed.
+is a **research archive** published as-is, not a drop-in alternative to upstream.
+Every branch is on the remote; commit identities were rewritten to the WTFR
+noreply before the first push, and upstream history keeps its original SHAs and
+authorship.
 
 Read this before working on it.
 
