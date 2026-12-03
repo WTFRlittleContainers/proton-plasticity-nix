@@ -141,9 +141,30 @@ GPL-3.0), local clone at `~/git/WTFRlittleContainers_git/plasticity-steam-nix`.
 - Verified: `nix flake check --no-build` passes from a cold clone; the runner
   builds with both `out` and `steamcompattool`, the latter holding
   `compatibilitytool.vdf` and an executable `proton`.
-- **Not yet done:** an end-to-end install on a fresh system (MSI wizard from
+- **Not yet done:** an end-to-end install on a fresh system (MSI install from
   scratch with this module). The runtime behaviour is evidenced by the working
   Steam instance, not by that fresh install.
+
+### Installer facts, measured 2026-12-02
+
+`msiinfo` on the 26.2.9 MSI:
+
+- `WixUI_Mode=FeatureTree` — **there is no directory page.** The wizard cannot be
+  told where to install; it proposes `C:\Program Files\Plasticity`.
+- `Directory` table: `APPLICATIONROOTDIRECTORY` and `INSTALLFOLDER` both default
+  to `ProgramFiles64Folder\Plasticity`.
+- `ARPSYSTEMCOMPONENT=1` — no Add/Remove Programs entry (so no uninstall key to
+  delete, and no user-facing uninstall).
+
+`APPLICATIONROOTDIRECTORY` is honoured. A scratch-prefix install with
+
+    msiexec /i Plasticity.msi /qn APPLICATIONROOTDIRECTORY='C:\Plasticity'
+
+lands at `C:\Plasticity` (log: `Property(S): APPLICATIONROOTDIRECTORY =
+C:\Plasticity\`) and leaves no `Program Files` tree. So relocation is a
+command-line property, not a wizard step, and "install then move" is only the
+GUI-only fallback. Passing the property through Steam's UI (launch options vs an
+`msiexec.exe` shortcut) is still untested.
 
 ## How to rebuild and run
 
