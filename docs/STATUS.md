@@ -166,10 +166,15 @@ GPL-3.0), local clone at `~/git/WTFRlittleContainers_git/plasticity-steam-nix`.
   beside `pfx`, or it exits before Wine starts.
 - **The licence UI needs `--disable-gpu-compositing`.** Activation and the Manage
   License dialog both paint white without it; the editor renders either way.
-- **Tier 1.5 approved 2026-12-03** — hash-pinned MSI fetcher plus a guarded
-  `plasticity-install` script (sikarugir.nix pattern; no GUID option, no cloning
-  feature). Spec in `plasticity-steam-nix/docs/DESIGN-tier-1.5.md`. Not
-  implemented.
+- **Tier 1.5 implemented 2026-12-03.** `plasticity-msi` is a hash-pinned
+  `fetchurl` (`nix build .#plasticity-msi`; the file's sha256 matches the
+  published `dae927cf…175af9`). `plasticity-install` discovers the prefix,
+  refuses one with no `MachineGuid` unless `--new-prefix --yes`, supports
+  `--dry-run`, installs with `APPLICATIONROOTDIRECTORY`, and verifies
+  `.installInfo.json`. Guard tested: exit 2 on an uninitialised dir and on
+  `--new-prefix` without `--yes`; end-to-end run against `4133823303` printed
+  `installed version: 26.2.12`. `nix flake check` passes from a cold clone.
+  Spec: `plasticity-steam-nix/docs/DESIGN-tier-1.5.md`.
 - **Still not done:** a fresh *machine* (stock NixOS, no existing Steam state) and
   the module itself in a system closure. The recipe is proven at the prefix
   level, not yet on alien hardware.
