@@ -154,6 +154,18 @@ GPL-3.0), local clone at `~/git/WTFRlittleContainers_git/plasticity-steam-nix`.
   second device (marked Current beside the existing one), "Using 2 of 4 seats";
   Studio plan, 8 total activations. A new prefix is a new device; deactivate in
   the portal to reclaim a seat.
+- **Version update in an existing prefix: measured 2026-12-03.** 26.2.12
+  installed over 26.2.9 in `4133823303`: side-by-side (new `app-26.2.12`, new
+  product code; old dirs remain), launched straight to the editor with no licence
+  prompt, portal still 2 of 4. Old `app-<version>` directories are not removed.
+- **Prefix identity is per prefix and travels with a copy: measured 2026-12-03.**
+  A full copy of `compatdata/4133823303` into a new appid (`3881169327`, same
+  `MachineGuid`, different path) opened straight to the editor; portal still 2 of
+  4 seats, two devices. So a copied/restored prefix costs no activation. Copy the
+  whole appid directory: Proton needs `version`, `config_info` and `tracked_files`
+  beside `pfx`, or it exits before Wine starts.
+- **The licence UI needs `--disable-gpu-compositing`.** Activation and the Manage
+  License dialog both paint white without it; the editor renders either way.
 - **Still not done:** a fresh *machine* (stock NixOS, no existing Steam state) and
   the module itself in a system closure. The recipe is proven at the prefix
   level, not yet on alien hardware.
