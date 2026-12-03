@@ -148,10 +148,10 @@ GPL-3.0), local clone at `~/git/WTFRlittleContainers_git/plasticity-steam-nix`.
   (`msiexec /i … APPLICATIONROOTDIRECTORY='C:\Plasticity'`) put the app at
   `C:\Plasticity` with no `Program Files` tree; the **license window renders
   white without `--disable-gpu-compositing`** and paints with it; activation
-  succeeded and the editor then painted **without** the flag, so it is
-  first-run-only.
+  succeeded and the editor then painted **without** the flag, so the flag is
+  licence-UI-only.
 - **Licensing, measured on the vendor portal:** the throwaway prefix appeared as a
-  second device (marked Current beside the existing one), "Using 2 of 4 seats";
+  second device (marked Current) beside the existing one, "Using 2 of 4 seats";
   Studio plan, 8 total activations. A new prefix is a new device; deactivate in
   the portal to reclaim a seat.
 - **Version update in an existing prefix: measured 2026-12-03.** 26.2.12
