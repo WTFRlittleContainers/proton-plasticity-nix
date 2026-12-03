@@ -141,9 +141,22 @@ GPL-3.0), local clone at `~/git/WTFRlittleContainers_git/plasticity-steam-nix`.
 - Verified: `nix flake check --no-build` passes from a cold clone; the runner
   builds with both `out` and `steamcompattool`, the latter holding
   `compatibilitytool.vdf` and an executable `proton`.
-- **Not yet done:** an end-to-end install on a fresh system (MSI install from
-  scratch with this module). The runtime behaviour is evidenced by the working
-  Steam instance, not by that fresh install.
+- **End-to-end on a fresh Steam prefix: done 2026-12-03.** In a throwaway
+  non-Steam entry (appid 4133823303) with the pinned runner: the MSI cannot be
+  installed through Steam (Steam execs the `.msi` directly — no `msiexec`, no
+  Proton — and it exits in under a second); installing with the runner's own Wine
+  (`msiexec /i … APPLICATIONROOTDIRECTORY='C:\Plasticity'`) put the app at
+  `C:\Plasticity` with no `Program Files` tree; the **license window renders
+  white without `--disable-gpu-compositing`** and paints with it; activation
+  succeeded and the editor then painted **without** the flag, so it is
+  first-run-only.
+- **Licensing, measured on the vendor portal:** the throwaway prefix appeared as a
+  second device (marked Current beside the existing one), "Using 2 of 4 seats";
+  Studio plan, 8 total activations. A new prefix is a new device; deactivate in
+  the portal to reclaim a seat.
+- **Still not done:** a fresh *machine* (stock NixOS, no existing Steam state) and
+  the module itself in a system closure. The recipe is proven at the prefix
+  level, not yet on alien hardware.
 
 ### Installer facts, measured 2026-12-02
 
